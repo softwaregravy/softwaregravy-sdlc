@@ -29,7 +29,7 @@ Stop and say why at the first check that fails. Change nothing until they all pa
 Collect the root of every active SDLC plugin. Each one announced itself at session start with a pair of lines: `SDLC plugin active: <name>` then `Plugin root: <path>`. Run the resolver with one `--plugin` for every root collected:
 
 ```bash
-python3 "<plugin root>/scripts/resolve_pipeline.py" --project . --json --plugin "<root>" --plugin "<root>"
+sdlc-resolve-pipeline --project . --json --plugin "<root>" --plugin "<root>"
 ```
 
 Keep `stages.S` from its output: the skill names listed for `start`, `do`, `review` and `finish`. When it exits with an error, show the error and stop: it names the manifest file to fix.

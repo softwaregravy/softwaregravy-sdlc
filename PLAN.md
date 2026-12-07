@@ -179,7 +179,7 @@ softwaregravy-sdlc/
 │       ├── .claude-plugin/plugin.json
 │       ├── pipeline.toml             # the default manifest: which skills run in each step (4.4)
 │       ├── stage.md                  # the steps every stage command shares (4.5)
-│       ├── scripts/                  # the manifest resolver
+│       ├── bin/                      # the manifest resolver, on the Bash tool's PATH while the plugin is enabled
 │       ├── skills/                   # one folder per skill, scripts inside
 │       ├── agents/                   # the reviewer agent, which runs one review skill in a fresh context
 │       ├── hooks/                    # session-start context; guards later
@@ -275,7 +275,7 @@ replace = { "sdlc:review-against-spec" = "strict-spec-review" }
 - **Every reviewer gets a turn.** The review step runs each listed reviewer in a fresh context. All report findings in one common format (severity, location, claim, evidence). The findings are then merged and fixed in one pass (4.5).
 - **Small shared skills** such as `pr-open` and `pr-respond` are written once and listed wherever they are used.
 
-A small script, `scripts/resolve_pipeline.py`, resolves core, layers and project into the effective pipeline, so the result does not depend on a model reading several files correctly. It applies each plugin after the plugins it depends on, then the project. `/sdlc:pipeline` prints the effective pipeline for the current repo and says where each entry came from.
+A small script, `bin/sdlc-resolve-pipeline`, resolves core, layers and project into the effective pipeline, so the result does not depend on a model reading several files correctly. It applies each plugin after the plugins it depends on, then the project. `/sdlc:pipeline` prints the effective pipeline for the current repo and says where each entry came from.
 
 The script finds the layers through the session: each SDLC plugin's session-start hook prints its name and root, and the skill passes those roots to the script. Only enabled plugins run their hooks, so Claude Code decides which layers are active.
 
