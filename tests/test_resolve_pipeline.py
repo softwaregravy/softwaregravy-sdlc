@@ -1,14 +1,20 @@
+import importlib.util
 import json
 import sys
 import tempfile
 import unittest
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CORE = REPO / "plugins" / "sdlc"
-sys.path.insert(0, str(CORE / "scripts"))
 
-import resolve_pipeline as rp  # noqa: E402
+# The resolver ships as a command in bin/ with no .py extension, so it is
+# loaded by path. No bytecode: a __pycache__ would land inside bin/.
+sys.dont_write_bytecode = True
+_loader = SourceFileLoader("resolve_pipeline", str(CORE / "bin" / "sdlc-resolve-pipeline"))
+rp = importlib.util.module_from_spec(importlib.util.spec_from_loader(_loader.name, _loader))
+_loader.exec_module(rp)
 
 
 class ResolveTest(unittest.TestCase):
